@@ -1,1 +1,10 @@
-/* Motion. Filled in by the motion tasks. */
+/* Motion. Keyframes use opacity and transform only. */
+@keyframes swap-in { from { opacity: 0; transform: translateY(6px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes panel-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.text-output .chip, .text-output .restored { animation: swap-in var(--dur-swap) var(--ease-out) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+.panel { animation: panel-in var(--dur-fast) var(--ease-out) both; }
+.toast { animation: toast-in var(--dur-base) var(--ease-out) both; }
+.btn { transition: transform var(--dur-fast) var(--ease-out); }
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.progress-bar { transition: transform var(--dur-base) linear; }
