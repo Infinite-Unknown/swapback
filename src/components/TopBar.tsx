@@ -9,7 +9,7 @@ const TABS: { id: Route; label: string }[] = [
 ]
 
 export default function TopBar() {
-  const { route, model } = useAppState()
+  const { route, model, go } = useAppState()
   const status = model.status === 'ready' ? 'ready' : model.status === 'failed' ? 'failed' : 'loading'
   const scale = status === 'ready' ? 1 : status === 'failed' ? 0 : model.progress / 100
   return (
@@ -23,6 +23,10 @@ export default function TopBar() {
               className="tab"
               data-testid={'tab-' + t.id}
               href={'#/' + t.id}
+              onClick={(e) => {
+                e.preventDefault()
+                go(t.id)
+              }}
               aria-current={route === t.id ? 'page' : undefined}
             >
               {t.label}

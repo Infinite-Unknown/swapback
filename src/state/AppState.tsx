@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import type { Span } from '../core/types'
 import { SwapSession } from '../core/session'
 import type { RedactResult } from '../core/session'
@@ -65,6 +66,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const value: AppStateValue = {
     route,
     go: (r) => {
+      flushSync(() => setRoute(r))
       window.location.hash = '#/' + r
     },
     model,
