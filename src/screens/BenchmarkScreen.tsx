@@ -5,6 +5,7 @@ import { SAMPLES, parseMarkup } from '../bench/dataset'
 import { runBenchmark } from '../bench/run'
 import type { BenchResult } from '../bench/run'
 import type { PRF } from '../bench/metrics'
+import { Banner } from '../components/Banner'
 
 const fmt = (p: PRF | null) =>
   p === null ? 'not available' : p.precision.toFixed(2) + ' / ' + p.recall.toFixed(2) + ' / ' + p.f1.toFixed(2)
@@ -59,6 +60,14 @@ export default function BenchmarkScreen() {
         </p>
       )}
       {error && <p className="input-error">{error}</p>}
+      {result && result.speed.model === null && (
+        <Banner kind="warning">Model unavailable - only validators were scored.</Banner>
+      )}
+      {!result && !running && (
+        <p className="empty" data-testid="bench-empty">
+          {'Press Run benchmark to score all three modes on ' + SAMPLES.length + ' samples.'}
+        </p>
+      )}
       <table className="bench-table" data-testid="bench-table">
         <thead>
           <tr>

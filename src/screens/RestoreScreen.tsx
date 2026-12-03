@@ -5,9 +5,10 @@ import { restoreText } from '../core/restore'
 import type { RestoreResult } from '../core/restore'
 import { SAMPLE_REPLY, SAMPLE_REPLY_NOTE } from '../samples'
 import Toast from '../components/Toast'
+import { Banner } from '../components/Banner'
 
 export default function RestoreScreen() {
-  const { reply, setReply, session } = useAppState()
+  const { reply, setReply, session, go } = useAppState()
   const [result, setResult] = useState<RestoreResult | null>(null)
   const [noteVisible, setNoteVisible] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
@@ -33,6 +34,9 @@ export default function RestoreScreen() {
   let n = 0
   return (
     <>
+      {result && result.restored === 0 && result.unknown.length === 0 && (
+        <Banner kind="warning">No placeholders found in this text.</Banner>
+      )}
       <div className="panes">
         <div className="pane">
           <div className="pane-header">
@@ -93,6 +97,17 @@ export default function RestoreScreen() {
           </div>
           <div className="pane-body">
             <div className="text-output" data-testid="restored-output">
+              {!result &&
+                (mappingCount === 0 ? (
+                  <>
+                    <p className="empty">Redact something first. The mapping lives in this tab only.</p>
+                    <button className="btn btn-primary" data-testid="btn-go-redact" onClick={() => go('redact')}>
+                      Go to Redact
+                    </button>
+                  </>
+                ) : (
+                  <p className="empty">Paste the reply here and press Restore.</p>
+                ))}
               {result &&
                 result.segments.map((s, i) => {
                   if (s.kind === 'text') return s.text
