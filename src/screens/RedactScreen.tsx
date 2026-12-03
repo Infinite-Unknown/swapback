@@ -6,10 +6,12 @@ import { SAMPLE_TEXT } from '../samples'
 import SegmentView from '../components/SegmentView'
 import FindingsList from '../components/FindingsList'
 import Toast from '../components/Toast'
+import { Banner } from '../components/Banner'
 
 export default function RedactScreen() {
   const { model, session, input, setInput, redaction, setRedaction, kept, setKept } = useAppState()
   const [running, setRunning] = useState(false)
+  const [ranWithoutModel, setRanWithoutModel] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
 
   useEffect(() => {
@@ -23,6 +25,7 @@ export default function RedactScreen() {
 
   async function onRedact() {
     setRunning(true)
+    setRanWithoutModel(model.status === 'idle' || model.status === 'loading')
     try {
       const classify = model.status === 'ready' ? (t: string) => modelClient.classify(t) : null
       const r = await detect(input, classify)
@@ -57,6 +60,23 @@ export default function RedactScreen() {
 
   return (
     <>
+      {model.status === 'failed' && (
+        <Banner
+          kind="warning"
+          action={
+            <button className="btn btn-secondary" data-testid="btn-retry" onClick={() => modelClient.retry()}>
+              Retry
+            </button>
+          }
+        >
+          Model unavailable - using validators only. Names and addresses will not be found.
+        </Banner>
+      )}
+      {ranWithoutModel && model.status !== 'failed' && (
+        <Banner kind="warning">
+          Model still loading - this run used validators only. Press Redact again when the badge says Runs on this device.
+        </Banner>
+      )}
       <div className="panes">
         <div className="pane">
           <div className="pane-header">
