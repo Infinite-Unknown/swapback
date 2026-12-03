@@ -1,13 +1,22 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useAppState } from '../state/AppState'
 import { detect } from '../core/detect'
 import { modelClient } from '../model/client'
 import { SAMPLE_TEXT } from '../samples'
 import SegmentView from '../components/SegmentView'
+import FindingsList from '../components/FindingsList'
+import Toast from '../components/Toast'
 
 export default function RedactScreen() {
-  const { model, session, input, setInput, redaction, setRedaction, setKept } = useAppState()
+  const { model, session, input, setInput, redaction, setRedaction, kept, setKept } = useAppState()
   const [running, setRunning] = useState(false)
+  const [toast, setToast] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (toast === null) return
+    const t = setTimeout(() => setToast(null), 1600)
+    return () => clearTimeout(t)
+  }, [toast])
 
   const tooLong = input.length > 50000
   const count = redaction ? redaction.result.findings.filter((f) => !f.kept).length : 0
@@ -26,9 +35,24 @@ export default function RedactScreen() {
     }
   }
 
+  function onToggle(value: string) {
+    if (!redaction) return
+    const next = new Set(kept)
+    if (next.has(value)) next.delete(value)
+    else next.add(value)
+    setKept(next)
+    const result = session.redact(redaction.text, redaction.spans, next)
+    setRedaction({ ...redaction, result })
+  }
+
   async function onCopy() {
     if (!redaction) return
-    await navigator.clipboard.writeText(redaction.result.output)
+    try {
+      await navigator.clipboard.writeText(redaction.result.output)
+      setToast('Copied')
+    } catch {
+      setToast('Copy failed')
+    }
   }
 
   return (
@@ -107,6 +131,8 @@ export default function RedactScreen() {
           </div>
         </div>
       </div>
+      <FindingsList findings={redaction ? redaction.result.findings : []} onToggle={onToggle} />
+      <Toast message={toast} />
     </>
   )
 }
