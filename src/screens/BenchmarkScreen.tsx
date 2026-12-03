@@ -42,7 +42,7 @@ export default function BenchmarkScreen() {
   return (
     <>
       <div className="section-head">
-        <h3>Benchmark</h3>
+        <h2 className="section-title">Benchmark</h2>
         <button className="btn btn-primary" data-testid="btn-run-benchmark" disabled={running} onClick={onRun}>
           {running ? 'Running...' : 'Run benchmark'}
         </button>
@@ -100,7 +100,7 @@ export default function BenchmarkScreen() {
         </tbody>
       </table>
       {speed && (
-        <p className="small" data-testid="bench-speed">
+        <p className="bench-speed" data-testid="bench-speed">
           {'Speed: ' + speed.value.toFixed(2) + ' ms per 1,000 characters (' + speed.label + '), measured on this device.'}
         </p>
       )}

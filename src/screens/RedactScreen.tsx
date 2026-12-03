@@ -124,9 +124,15 @@ export default function RedactScreen() {
             </span>
           </div>
         </div>
-        <div className="pane">
+        <div className={'pane pane-output' + (redaction && !running ? ' is-done' : '')}>
           <div className="pane-header">
-            <h2>Safe to send</h2>
+            <h2 className="pane-title-safe">
+              <svg className="icon-shield" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path d="M8 1.5 2.75 3.5v4.1c0 3.2 2.2 5.6 5.25 6.9 3.05-1.3 5.25-3.7 5.25-6.9V3.5L8 1.5Z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                <path d="m5.6 8 1.7 1.7 3.2-3.4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Safe to send
+            </h2>
             <button className="btn btn-secondary" data-testid="btn-copy-redacted" onClick={onCopy}>
               Copy redacted
             </button>
@@ -135,19 +141,39 @@ export default function RedactScreen() {
             <div className="text-output" data-testid="output">
               {running ? (
                 <>
-                  <div className="skeleton"></div>
-                  <div className="skeleton"></div>
-                  <div className="skeleton"></div>
+                  <div className="skeleton" aria-hidden="true"></div>
+                  <div className="skeleton" aria-hidden="true"></div>
+                  <div className="skeleton" aria-hidden="true"></div>
                 </>
               ) : redaction ? (
                 <SegmentView segments={redaction.result.segments} />
               ) : (
-                <p className="empty">Redacted text appears here.</p>
+                <div className="empty-output">
+                  <p className="empty">Redacted text appears here.</p>
+                  <p className="empty-example" aria-hidden="true">
+                    <span className="empty-real">Priya Raman</span>
+                    <svg className="empty-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                      <path d="M3 8h9.5M9 4.5 12.5 8 9 11.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    <span className="chip chip-static">[PERSON_1]</span>
+                  </p>
+                  <p className="empty-hint">
+                    Names, emails, cards, IBANs, phone numbers, IP addresses and keys become placeholders. Press Load
+                    sample to try it.
+                  </p>
+                </div>
               )}
             </div>
           </div>
           <div className="pane-footer">
-            <span data-testid="replaced-count">{count} items replaced</span>
+            <span data-testid="replaced-count" className={count > 0 ? 'replaced-count has-count' : 'replaced-count'}>
+              {count} items replaced
+            </span>
+            {redaction && !running && (
+              <span className="run-meta" data-testid="run-meta">
+                {(redaction.modelUsed ? 'model + validators' : 'validators only') + ' \u00b7 ' + Math.round(redaction.ms) + ' ms'}
+              </span>
+            )}
           </div>
         </div>
       </div>

@@ -12,7 +12,7 @@ const STEPS: [string, string][] = [
   ],
   [
     'Swap in placeholders',
-    'Each value gets a typed placeholder such as [PERSON_1]. The same value always gets the same one.',
+    'Each value gets a typed placeholder such as [PERSON_1]. The same value always gets the same one, and a lone first or last name shares the placeholder of the one full name it belongs to.',
   ],
   [
     'Swap back',
@@ -24,11 +24,11 @@ export default function HowScreen() {
   const { setInput, go } = useAppState()
   return (
     <>
-      <h3>How it works</h3>
+      <h2 className="section-title">How it works</h2>
       <ol className="pipeline">
         {STEPS.map(([title, body]) => (
           <li key={title} className="pipeline-step" data-testid="pipeline-step">
-            <h4>{title}</h4>
+            <h3>{title}</h3>
             <p>{body}</p>
           </li>
         ))}

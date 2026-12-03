@@ -15,7 +15,12 @@ export default function TopBar() {
   return (
     <header className="topbar">
       <div className="topbar-inner">
-        <h1 className="wordmark">Swapback</h1>
+        <h1 className="wordmark">
+          <svg className="wordmark-mark" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+            <path d="M4 7h10.5l-3-3M16 13H5.5l3 3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          Swapback
+        </h1>
         <nav className="tabs">
           {TABS.map((t) => (
             <a
@@ -42,7 +47,10 @@ export default function TopBar() {
           ) : status === 'failed' ? (
             'Validators only'
           ) : (
-            'Loading model ' + model.progress + '%'
+            <>
+              <span className="badge-dot badge-dot-loading"></span>
+              {'Loading model ' + model.progress + '%'}
+            </>
           )}
         </span>
       </div>

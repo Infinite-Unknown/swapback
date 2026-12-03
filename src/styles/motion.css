@@ -1,12 +1,23 @@
 /* Motion. Keyframes use opacity and transform only. */
-@keyframes swap-in { from { opacity: 0; transform: translateY(6px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes swap-in { from { opacity: 0; transform: translateY(6px) scale(0.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes panel-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-.text-output .chip, .text-output .restored { animation: swap-in var(--dur-swap) var(--ease-out) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+@keyframes rise-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes breathe { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.75); } }
+
+/* Signature: placeholders swap in one after another. */
+.text-output .chip, .text-output .restored { animation: swap-in var(--dur-swap) var(--ease-out-quint) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
 .panel { animation: panel-in var(--dur-fast) var(--ease-out) both; }
 .toast { animation: toast-in var(--dur-base) var(--ease-out) both; }
-.btn { transition: transform var(--dur-fast) var(--ease-out); }
-.btn:active:not(:disabled) { transform: scale(0.98); }
+/* State changes: the findings list and the empty state rise in once, no stagger. */
+.findings-list, .empty-output, .bench-table tbody, .bench-speed { animation: rise-in var(--dur-base) var(--ease-out) both; }
+/* Waiting states keep moving so the screen never looks frozen. */
+.skeleton::after { animation: shimmer 1.2s var(--ease-in) infinite; }
+.badge-dot-loading { animation: breathe 1.2s ease-in-out infinite; }
+.btn { transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.tab { transition: color var(--dur-fast) var(--ease-out); }
 .progress-bar { transition: transform var(--dur-base) linear; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

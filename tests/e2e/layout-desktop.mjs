@@ -4,7 +4,7 @@ run('layout-desktop', [['src/styles/app.css', '.panes']], async ({ page, url }) 
   await page.goto(url + '#/redact');
   await waitStatus(page, 'ready');
   await redactSample(page);
-  check((await style(page, 'body', 'background-color')) === 'rgb(245, 243, 238)', 'page background is paper');
+  check((await style(page, 'body', 'background-color')) === 'rgb(232, 238, 235)', 'page background is sage mist');
   check((await style(page, '.panes', 'display')) === 'grid', 'panes use grid');
   check((await style(page, '.panes', 'grid-template-columns')).trim().split(/\s+/).length === 2, 'two panes side by side at 1440px');
   check((await style(page, '.page', 'max-width')) === '1200px', 'page max width 1200px');
