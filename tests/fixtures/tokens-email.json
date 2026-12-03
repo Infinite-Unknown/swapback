@@ -1,0 +1,395 @@
+{
+ "text": "Hi Marcus, following up on the refund for Priya Raman. She lives at 42 Jalan Ampang, Kuala Lumpur and you can reach her on +60 12-345 6789 or priya.raman@larkspur.example. Regards, Daniel Okafor, Larkspur Outfitters.",
+ "tokens": [
+  {
+   "entity": "B-PERSON",
+   "score": 0.772,
+   "index": 1,
+   "word": "hi"
+  },
+  {
+   "entity": "I-PERSON",
+   "score": 0.737,
+   "index": 2,
+   "word": "marcus"
+  },
+  {
+   "entity": "O",
+   "score": 0.9997,
+   "index": 3,
+   "word": ","
+  },
+  {
+   "entity": "O",
+   "score": 0.9997,
+   "index": 4,
+   "word": "following"
+  },
+  {
+   "entity": "O",
+   "score": 0.9997,
+   "index": 5,
+   "word": "up"
+  },
+  {
+   "entity": "O",
+   "score": 0.9998,
+   "index": 6,
+   "word": "on"
+  },
+  {
+   "entity": "O",
+   "score": 0.9998,
+   "index": 7,
+   "word": "the"
+  },
+  {
+   "entity": "O",
+   "score": 0.9982,
+   "index": 8,
+   "word": "ref"
+  },
+  {
+   "entity": "O",
+   "score": 0.9988,
+   "index": 9,
+   "word": "##und"
+  },
+  {
+   "entity": "O",
+   "score": 0.9998,
+   "index": 10,
+   "word": "for"
+  },
+  {
+   "entity": "B-PERSON",
+   "score": 0.9634,
+   "index": 11,
+   "word": "pri"
+  },
+  {
+   "entity": "I-PERSON",
+   "score": 0.9278,
+   "index": 12,
+   "word": "##ya"
+  },
+  {
+   "entity": "I-PERSON",
+   "score": 0.9663,
+   "index": 13,
+   "word": "rama"
+  },
+  {
+   "entity": "I-PERSON",
+   "score": 0.9544,
+   "index": 14,
+   "word": "##n"
+  },
+  {
+   "entity": "O",
+   "score": 0.9997,
+   "index": 15,
+   "word": "."
+  },
+  {
+   "entity": "O",
+   "score": 0.9996,
+   "index": 16,
+   "word": "she"
+  },
+  {
+   "entity": "O",
+   "score": 0.9995,
+   "index": 17,
+   "word": "lives"
+  },
+  {
+   "entity": "O",
+   "score": 0.9996,
+   "index": 18,
+   "word": "at"
+  },
+  {
+   "entity": "B-LOCATION",
+   "score": 0.8234,
+   "index": 19,
+   "word": "42"
+  },
+  {
+   "entity": "I-LOCATION",
+   "score": 0.8581,
+   "index": 20,
+   "word": "jalan"
+  },
+  {
+   "entity": "I-LOCATION",
+   "score": 0.9789,
+   "index": 21,
+   "word": "amp"
+  },
+  {
+   "entity": "I-LOCATION",
+   "score": 0.982,
+   "index": 22,
+   "word": "##ang"
+  },
+  {
+   "entity": "I-LOCATION",
+   "score": 0.8999,
+   "index": 23,
+   "word": ","
+  },
+  {
+   "entity": "I-LOCATION",
+   "score": 0.862,
+   "index": 24,
+   "word": "kuala"
+  },
+  {
+   "entity": "I-LOCATION",
+   "score": 0.9874,
+   "index": 25,
+   "word": "lumpur"
+  },
+  {
+   "entity": "O",
+   "score": 0.9998,
+   "index": 26,
+   "word": "and"
+  },
+  {
+   "entity": "O",
+   "score": 0.9994,
+   "index": 27,
+   "word": "you"
+  },
+  {
+   "entity": "O",
+   "score": 0.9997,
+   "index": 28,
+   "word": "can"
+  },
+  {
+   "entity": "O",
+   "score": 0.9997,
+   "index": 29,
+   "word": "reach"
+  },
+  {
+   "entity": "O",
+   "score": 0.9995,
+   "index": 30,
+   "word": "her"
+  },
+  {
+   "entity": "O",
+   "score": 0.9996,
+   "index": 31,
+   "word": "on"
+  },
+  {
+   "entity": "B-PHONE_NUMBER",
+   "score": 0.9101,
+   "index": 32,
+   "word": "+"
+  },
+  {
+   "entity": "I-PHONE_NUMBER",
+   "score": 0.9376,
+   "index": 33,
+   "word": "60"
+  },
+  {
+   "entity": "I-PHONE_NUMBER",
+   "score": 0.7996,
+   "index": 34,
+   "word": "12"
+  },
+  {
+   "entity": "I-PHONE_NUMBER",
+   "score": 0.9215,
+   "index": 35,
+   "word": "-"
+  },
+  {
+   "entity": "I-PHONE_NUMBER",
+   "score": 0.9487,
+   "index": 36,
+   "word": "345"
+  },
+  {
+   "entity": "I-PHONE_NUMBER",
+   "score": 0.9445,
+   "index": 37,
+   "word": "67"
+  },
+  {
+   "entity": "I-PHONE_NUMBER",
+   "score": 0.9299,
+   "index": 38,
+   "word": "##8"
+  },
+  {
+   "entity": "I-PHONE_NUMBER",
+   "score": 0.9388,
+   "index": 39,
+   "word": "##9"
+  },
+  {
+   "entity": "O",
+   "score": 0.9988,
+   "index": 40,
+   "word": "or"
+  },
+  {
+   "entity": "B-EMAIL_ADDRESS",
+   "score": 0.894,
+   "index": 41,
+   "word": "pri"
+  },
+  {
+   "entity": "I-EMAIL_ADDRESS",
+   "score": 0.7452,
+   "index": 42,
+   "word": "##ya"
+  },
+  {
+   "entity": "I-EMAIL_ADDRESS",
+   "score": 0.8861,
+   "index": 43,
+   "word": "."
+  },
+  {
+   "entity": "I-EMAIL_ADDRESS",
+   "score": 0.9238,
+   "index": 44,
+   "word": "rama"
+  },
+  {
+   "entity": "I-EMAIL_ADDRESS",
+   "score": 0.9894,
+   "index": 45,
+   "word": "##n"
+  },
+  {
+   "entity": "I-EMAIL_ADDRESS",
+   "score": 0.9867,
+   "index": 46,
+   "word": "@"
+  },
+  {
+   "entity": "I-EMAIL_ADDRESS",
+   "score": 0.9891,
+   "index": 47,
+   "word": "lark"
+  },
+  {
+   "entity": "I-EMAIL_ADDRESS",
+   "score": 0.9913,
+   "index": 48,
+   "word": "##sp"
+  },
+  {
+   "entity": "I-EMAIL_ADDRESS",
+   "score": 0.9909,
+   "index": 49,
+   "word": "##ur"
+  },
+  {
+   "entity": "I-EMAIL_ADDRESS",
+   "score": 0.9409,
+   "index": 50,
+   "word": "."
+  },
+  {
+   "entity": "O",
+   "score": 0.9703,
+   "index": 51,
+   "word": "example"
+  },
+  {
+   "entity": "O",
+   "score": 0.9962,
+   "index": 52,
+   "word": "."
+  },
+  {
+   "entity": "O",
+   "score": 0.9861,
+   "index": 53,
+   "word": "regards"
+  },
+  {
+   "entity": "O",
+   "score": 0.9997,
+   "index": 54,
+   "word": ","
+  },
+  {
+   "entity": "B-PERSON",
+   "score": 0.9961,
+   "index": 55,
+   "word": "daniel"
+  },
+  {
+   "entity": "I-PERSON",
+   "score": 0.993,
+   "index": 56,
+   "word": "ok"
+  },
+  {
+   "entity": "I-PERSON",
+   "score": 0.9926,
+   "index": 57,
+   "word": "##af"
+  },
+  {
+   "entity": "I-PERSON",
+   "score": 0.9942,
+   "index": 58,
+   "word": "##or"
+  },
+  {
+   "entity": "O",
+   "score": 0.9955,
+   "index": 59,
+   "word": ","
+  },
+  {
+   "entity": "B-ORGANIZATION",
+   "score": 0.9432,
+   "index": 60,
+   "word": "lark"
+  },
+  {
+   "entity": "I-ORGANIZATION",
+   "score": 0.9684,
+   "index": 61,
+   "word": "##sp"
+  },
+  {
+   "entity": "I-ORGANIZATION",
+   "score": 0.9706,
+   "index": 62,
+   "word": "##ur"
+  },
+  {
+   "entity": "I-ORGANIZATION",
+   "score": 0.8005,
+   "index": 63,
+   "word": "outfit"
+  },
+  {
+   "entity": "I-ORGANIZATION",
+   "score": 0.8598,
+   "index": 64,
+   "word": "##ters"
+  },
+  {
+   "entity": "O",
+   "score": 0.9986,
+   "index": 65,
+   "word": "."
+  }
+ ]
+}

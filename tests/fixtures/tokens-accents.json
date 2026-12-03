@@ -1,0 +1,125 @@
+{
+ "text": "Merci José Álvarez! Please forward this to Zoë Brontë 🙂 at Café Lumière in Montréal.",
+ "tokens": [
+  {
+   "entity": "B-PERSON",
+   "score": 0.9852,
+   "index": 1,
+   "word": "mer"
+  },
+  {
+   "entity": "I-PERSON",
+   "score": 0.9945,
+   "index": 2,
+   "word": "##ci"
+  },
+  {
+   "entity": "I-PERSON",
+   "score": 0.9901,
+   "index": 3,
+   "word": "jose"
+  },
+  {
+   "entity": "I-PERSON",
+   "score": 0.9966,
+   "index": 4,
+   "word": "alvarez"
+  },
+  {
+   "entity": "O",
+   "score": 0.9997,
+   "index": 5,
+   "word": "!"
+  },
+  {
+   "entity": "O",
+   "score": 0.9995,
+   "index": 6,
+   "word": "please"
+  },
+  {
+   "entity": "O",
+   "score": 0.9997,
+   "index": 7,
+   "word": "forward"
+  },
+  {
+   "entity": "O",
+   "score": 0.9997,
+   "index": 8,
+   "word": "this"
+  },
+  {
+   "entity": "O",
+   "score": 0.9997,
+   "index": 9,
+   "word": "to"
+  },
+  {
+   "entity": "B-PERSON",
+   "score": 0.9887,
+   "index": 10,
+   "word": "zoe"
+  },
+  {
+   "entity": "I-PERSON",
+   "score": 0.9964,
+   "index": 11,
+   "word": "bro"
+  },
+  {
+   "entity": "I-PERSON",
+   "score": 0.9959,
+   "index": 12,
+   "word": "##nte"
+  },
+  {
+   "entity": "O",
+   "score": 0.9997,
+   "index": 14,
+   "word": "at"
+  },
+  {
+   "entity": "B-LOCATION",
+   "score": 0.6892,
+   "index": 15,
+   "word": "cafe"
+  },
+  {
+   "entity": "I-LOCATION",
+   "score": 0.4928,
+   "index": 16,
+   "word": "lu"
+  },
+  {
+   "entity": "I-LOCATION",
+   "score": 0.5079,
+   "index": 17,
+   "word": "##mie"
+  },
+  {
+   "entity": "I-LOCATION",
+   "score": 0.5141,
+   "index": 18,
+   "word": "##re"
+  },
+  {
+   "entity": "O",
+   "score": 0.9974,
+   "index": 19,
+   "word": "in"
+  },
+  {
+   "entity": "B-LOCATION",
+   "score": 0.9926,
+   "index": 20,
+   "word": "montreal"
+  },
+  {
+   "entity": "O",
+   "score": 0.9995,
+   "index": 21,
+   "word": "."
+  }
+ ]
+}
