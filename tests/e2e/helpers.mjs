@@ -69,7 +69,7 @@ export async function run(name, files, fn, { production = false, contextOptions 
   let browser;
   try {
     app = await startApp({ production });
-    browser = await chromium.launch({ args: ['--use-mock-keychain', '--password-store=basic', '--ignore-certificate-errors'] });
+    browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--use-mock-keychain', '--password-store=basic', '--ignore-certificate-errors'] });
     const { context, page } = await newPage(browser, contextOptions);
     await fn({ browser, context, page, url: app.url });
     console.log('PASS ' + name);
