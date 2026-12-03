@@ -8,3 +8,5 @@
 .btn { transition: transform var(--dur-fast) var(--ease-out); }
 .btn:active:not(:disabled) { transform: scale(0.98); }
 .progress-bar { transition: transform var(--dur-base) linear; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
