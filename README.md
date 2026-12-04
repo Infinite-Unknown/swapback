@@ -2,6 +2,8 @@
 
 Strip private details out of text before it goes to a cloud chat assistant, then swap them back into the answer. Everything runs in your browser tab. Your text is never uploaded.
 
+**Live demo:** https://infinite-unknown.github.io/swapback/
+
 ![Redacted thread with findings list](assets/screenshots/03-redact-result.png)
 
 ## The problem
